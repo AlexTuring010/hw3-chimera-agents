@@ -1,0 +1,13 @@
+# Secrets — never commit
+api_key
+host
+*.ovpn
+VPN-keys/
+ssh-team*
+id_rsa*
+*.pem
+*.key
+
+# Local env
+.env
+.env.*
