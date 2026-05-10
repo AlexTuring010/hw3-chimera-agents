@@ -1,47 +1,66 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/XL5-wCQp)
-# Homework #3
+# cybersec-hw3-chimera-agents
 
-## Playing an Attack-Defense CTF Competition (160 Points)
+Team write-up and automation for the **HACKINTRO 2025 Attack-Defense CTF** — a 48-hour competition run as the capstone of the *Introduction to Computer Security* class at the University of Athens (Department of Informatics & Telecommunications).
 
-### Topics: Everything Covered in the Class
+This is the final piece of a five-repo cybersecurity coursework cluster — see [the rest of the sequence](#sequence) at the bottom.
 
-Important Note: fair play above all - we do not attack the infrastructure, our fellow students or teachers. If something goes horribly wrong, we let the instructors know. The infrastructure is experimental with no guaranteed SLA - if something is not going as expected please show patience. The intent is to make this a combination [blue team](https://en.wikipedia.org/wiki/Blue_team_(computer_security))/[red team](https://en.wikipedia.org/wiki/Red_team) exercise, modeled after a simplified verison of [Defcon](https://en.wikipedia.org/wiki/DEF_CON).
+## The competition
 
-## Dates
+- 48 hours, 16 teams, 6 per team max.
+- Each team gets an identical Linux box with a set of intentionally-vulnerable services they must **defend**, plus network access to every other team's box for **attack**.
+- 15-minute scoring windows: flags rotate per window. Points for submitted enemy flags; penalties for losing your own; large rewards for keeping your services SLA-clean.
+- Modeled after a simplified [DEF CON CTF](https://en.wikipedia.org/wiki/DEF_CON).
 
-### Registration Deadline
+## Team — Chimera Agents (team03)
 
-Sign up with a team for the competition by Tuesday, May 27th 23:59.
+Six contributors:
 
-### When is the Competition Active
+- [Alex Gkiafis](https://github.com/AlexTuring010) — me
+- [Orfeas Iliadis](https://github.com/DrCeem)
+- [Theodoros Moraitis](https://github.com/sdi2000150)
+- [Konstantinos Roussos](https://github.com/sdi1800166)
+- [Emil Bantak](https://github.com/EmilBa122)
+- [Pierro Zachareas](https://github.com/plerros)
 
-The competitive part will last for 48 hours and will run from Friday, May 30th 18:00 up until Sunday, June 1st 18:00.
+## What's in this repo
 
-### When is the Write Up Due
+- **[`writeup.md`](writeup.md)** — the substantive artifact (~50 KB, **written in Greek**). Covers:
+  - **Service exploits**: `pwnazon` (path-traversal, cookie backdoor, login bypass, potential XSS), `bananananana`, `auth`, `mapflix` (format-string), `racehorse`. The one we couldn't crack: `powerball`.
+  - **Service patches**: how we hardened our own copy of each service against the attacks we'd just used on others.
+  - **Wireshark forensics**: passive analysis of `.pcap` traffic to identify which exploits other teams were throwing at us.
+  - **Automation**: how we scripted exploit-and-submit loops across all 15 enemy IPs.
+  - **Strategy and division of labor** for a 48-hour event.
+  - Lessons learned.
 
-After the competition ends, you and your team will have to do a write up on the event to complete the homework (see below).
+- **[`scripts/`](scripts/)** — the bash automation referenced in the write-up. One script per exploited service plus orchestration. Each loops over enemy IPs, exploits the service, extracts the flag, and POSTs it to the scoring API.
 
-## System Mechanics
+## Running the scripts
 
-Each team will be given unprivileged access to a Linux box with a set of services that you have to defend and network access to other boxes (with the same set of services) that you have to demonstrate attacks against. Your services need to be fully operational during the entire event - outages cost.
+The scripts use `${API_KEY}` from your environment for the scoring-API Bearer token:
 
-Unlike Jeopardy-style CTFs, you will have to demonstrate you can exploit services across time, with flags alternating multiple times during the event.
+```bash
+export API_KEY="your-team-api-key"
+./scripts/auth.sh
+```
 
-Further instructions on access and how you score points will be provided before the competition starts.
+Team-specific VPN configs, the SSH key for our team box, and the literal API token have been removed from the public repo (they were checked in during the competition for team-internal sharing — see the secrets-scrub note below).
 
-## Teams
+## A note on secrets
 
-You can form teams up to 6 people. We only have resources for a limited number of teams, so if your team is too small, we may force you to merge with another team. Choose your teammates wisely :)
+This repo was made public after the class ended. Per professional hygiene, the following have been removed:
 
-## Requirements
+- Six teammates' OpenVPN configs (`VPN-keys/*.ovpn`)
+- The team SSH private key (`ssh-team03`)
+- The team's scoring-API token (formerly `api_key`, now read from environment in scripts)
 
-To successfully complete this homework assignment, you will need to:
+The CTF infrastructure is decommissioned, so the credentials are dead — but leaving them visible would have been poor form regardless. `.gitignore` is now set to refuse them on re-introduction.
 
-1. Register for the competition with a team.
-2. Participate in the competition along with your team.
-3. Create and commit a file `writeup.md` in this repository describing how the event went for you and team. The write up should include at a minimum:
-   1. Which services you managed to exploit and how you accomplished that. If you exploited zero services, provide a write up of the ones you looked at.
-   2. Which services you managed to patch and how you accomplished that. If you patched zero services, provide a write up of the analysis you did.
-   3. What attacks were you able to recognize that other teams threw against you.
-   4. What strategies did you use during the event? Cover every aspect of it, including: (1) attack, (2) defense, (3) delegation of duties within the team and so on.
-   5. Lessons learned - what would you do differently if you did this again?
+## Sequence
+
+This repo is the capstone of a five-piece cybersecurity coursework cluster:
+
+1. [cybersec-bn0](https://github.com/AlexTuring010/cybersec-bn0) — class warm-up
+2. [cybersec-hw0](https://github.com/AlexTuring010/cybersec-hw0) — homework 0
+3. [cybersec-hw1](https://github.com/AlexTuring010/cybersec-hw1) — homework 1
+4. [cybersec-hw2](https://github.com/AlexTuring010/cybersec-hw2) — homework 2
+5. **cybersec-hw3-chimera-agents** *(you are here)* — team CTF capstone
