@@ -55,6 +55,10 @@ This repo was made public after the class ended. Per professional hygiene, the f
 
 The CTF infrastructure is decommissioned, so the credentials are dead — but leaving them visible would have been poor form regardless. `.gitignore` is now set to refuse them on re-introduction.
 
+## License
+
+[MIT](LICENSE) — applies to my own work in this repo (writeups, scripts, exploits). Team-co-authored content (`writeup.md`) retains its co-authors' rights.
+
 ## Sequence
 
 This repo is the capstone of a five-piece cybersecurity coursework cluster:
